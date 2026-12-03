@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAS Ganjil Alqur'an Hadis Kelas VIII — SMP NU Al Ma'ruf Kudus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['"Amiri"', '"Scheherazade New"', 'Traditional Arabic', 'serif'],
+          },
+          colors: {
+            nu: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .arabic-text {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.15;
+      font-size: 1.45rem;
+    }
+    .arabic-inline {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.9;
+      font-size: 1.25rem;
+    }
+    .nav-grid-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .nav-grid-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .nav-grid-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box (menggantikan alert/confirm) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-xl border border-slate-700 text-sm flex items-center gap-3 transition-all">
+    <span id="toastIcon" class="text-emerald-400 font-bold text-base">✓</span>
+    <span id="toastMessage" class="flex-1">Pesan sistem</span>
+    <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold px-1" aria-label="Tutup notifikasi">✕</button>
+  </div>
+
+  <!-- Modal Panduan GitHub & Penggunaan -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200 p-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-nu-100 text-nu-800 mb-1">Panduan Aplikasi</span>
+          <h3 class="text-xl font-bold text-slate-900">Petunjuk Penggunaan & Unggah ke GitHub Pages</h3>
+        </div>
+        <button type="button" onclick="toggleGuideModal(false)" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="mt-4 space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-nu-50 border border-nu-200">
+          <h4 class="font-bold text-nu-900 mb-1">1. Pemetaan Kisi-Kisi (45 Soal)</h4>
+          <p>Aplikasi ini memuat <strong>40 soal Pilihan Ganda (No. 1–40)</strong> dan <strong>5 soal Essay/Uraian (No. 1–5)</strong> sesuai kisi-kisi PAS Ganjil Mata Pelajaran Alqur'an Hadis Kelas VIII SMP NU Al Ma'ruf Kudus Tahun Ajaran 2026/2027 oleh Abdur Rochim.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">2. Mode Siswa & Mode Pembahasan Guru</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Latihan Siswa:</strong> Pilih jawaban A, B, C, atau D pada soal PG, tulis jawaban pada soal Essay, lalu gunakan tombol <em>Tandai Ragu-ragu</em> atau navigasi nomor soal.</li>
+            <li><strong>Mode Pembahasan Guru:</strong> Aktifkan tombol <em>Mode Pembahasan Guru</em> di panel atas untuk menampilkan kunci jawaban PG, poin rubrik Essay, serta penjelasan dalil, kaidah tajwid, atau sejarah secara langsung per soal atau seluruhnya.</li>
+            <li><strong>Penyimpanan Lokal:</strong> Progres jawaban siswa otomatis tersimpan di <em>localStorage</em> peramban sehingga aman saat halaman disegarkan.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">3. Cara Mengunggah ke GitHub Pages</h4>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Simpan file ini dengan nama <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-mono text-xs">index.html</code>.</li>
+            <li>Buat repositori baru di GitHub (misalnya <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-mono text-xs">pas-alquran-hadis-kelas8</code>) dan unggah <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-mono text-xs">index.html</code>.</li>
+            <li>Buka tab <strong>Settings &rarr; Pages</strong> pada repositori, pilih branch <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-mono text-xs">main</code> dan folder <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-mono text-xs">/ (root)</code>, lalu klik <strong>Save</strong>. Aplikasi siap diakses secara daring.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="toggleGuideModal(false)" class="px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-semibold text-sm transition">Mengerti, Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-6">
+      <h3 class="text-lg font-bold text-slate-900">Reset Semua Jawaban?</h3>
+      <p class="mt-2 text-sm text-slate-600">Seluruh jawaban Pilihan Ganda, isian Essay, dan tanda ragu-ragu pada perangkat ini akan dihapus dan dikembalikan ke awal.</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">Batal</button>
+        <button type="button" onclick="confirmResetAnswers()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Ya, Reset Jawaban</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Identitas Madrasah -->
+  <header class="bg-gradient-to-br from-nu-900 via-nu-800 to-slate-900 text-white border-b border-nu-700/60 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase bg-white/10 border border-white/15 px-3 py-1 rounded-full text-nu-100 mb-2">
+            <span>Penilaian Akhir Semester Ganjil</span>
+            <span class="text-amber-300">•</span>
+            <span>Tahun Ajaran 2026/2027</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            SMP NU AL MA’RUF KUDUS
+          </h1>
+          <p class="mt-1 text-sm sm:text-base text-nu-100/95 font-medium">
+            Mata Pelajaran: <span class="text-white font-bold">Alqur’an Hadis</span> &nbsp;|&nbsp;
+            Kelas: <span class="text-white font-bold">VIII (Delapan)</span> &nbsp;|&nbsp;
+            Penyusun: <span class="text-amber-200 font-semibold">Abdur Rochim</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl px-3.5 py-2 text-left">
+            <div class="text-[11px] uppercase tracking-wider text-nu-200 font-semibold">Total Soal</div>
+            <div class="text-base font-extrabold text-white">45 Soal <span class="text-xs font-normal text-nu-100">(40 PG + 5 Essay)</span></div>
+          </div>
+          <button type="button" onclick="toggleGuideModal(true)" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-semibold text-white transition flex items-center gap-1.5">
+            <span>📘</span>
+            <span>Panduan & GitHub</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Capaian Pembelajaran -->
+      <div class="mt-4 pt-3.5 border-t border-white/15 text-xs sm:text-sm text-nu-100/90 leading-relaxed">
+        <span class="font-bold text-amber-300">Capaian Pembelajaran:</span>
+        Peserta didik dapat menjelaskan sejarah turunnya Al-Qur’an, hadis dan macam-macamnya, persatuan dan persaudaraan, serta hukum bacaan mim sukun, ra’, dan lam.
+      </div>
+    </div>
+  </header>
+
+  <!-- Toolbar Kontrol Utama -->
+  <section class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Filter Lingkup Materi & Jenis Soal -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="filterMateri" class="text-xs font-semibold text-slate-600 uppercase tracking-wider mr-1">Lingkup Materi:</label>
+          <select id="filterMateri" onchange="applyFilters()" class="rounded-xl border border-slate-300 bg-slate-50 hover:bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-nu-600">
+            <option value="ALL">Semua Lingkup Materi (45 Soal)</option>
+            <option value="1">1. Sejarah Turunnya Al-Qur'an (10 PG)</option>
+            <option value="2">2. Hadis dan Macam-Macamnya (10 PG + 2 Essay)</option>
+            <option value="3">3. Persatuan dan Persaudaraan (15 PG + 3 Essay)</option>
+            <option value="4">4. Hukum Bacaan Mim Sukun, Ra' & Lam (5 PG)</option>
+          </select>
+
+          <select id="filterJenis" onchange="applyFilters()" class="rounded-xl border border-slate-300 bg-slate-50 hover:bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-nu-600">
+            <option value="ALL">Semua Jenis (PG & Essay)</option>
+            <option value="PG">Pilihan Ganda Saja (40 Soal)</option>
+            <option value="ESSAY">Essay / Uraian Saja (5 Soal)</option>
+          </select>
+
+          <!-- Mode Tampilan -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button type="button" id="btnModeSingle" onclick="setDisplayMode('single')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-nu-800 shadow-2xs transition">
+              Satu Soal
+            </button>
+            <button type="button" id="btnModeList" onclick="setDisplayMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Daftar Lengkap
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Guru & Aksi -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnTeacherMode" onclick="toggleTeacherMode()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100">
+            <span id="teacherModeDot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span id="teacherModeLabel">Mode Pembahasan Guru: OFF</span>
+          </button>
+
+          <button type="button" id="btnShowAllSolutions" onclick="toggleShowAllSolutions()" class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-nu-300 bg-nu-50 text-nu-800 hover:bg-nu-100 transition">
+            Tampilkan Semua Pembahasan
+          </button>
+
+          <button type="button" onclick="openResetModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 transition">
+            Reset Jawaban
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Ringkasan Progres & Skor -->
+    <div id="scoreSummaryBar" class="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Terjawab</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="statAnswered" class="text-2xl font-extrabold text-nu-700">0</span>
+          <span class="text-xs font-medium text-slate-400">/ <span id="statTotalFiltered">45</span> soal</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ragu-Ragu</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="statDoubt" class="text-2xl font-extrabold text-amber-600">0</span>
+          <span class="text-xs font-medium text-slate-400">ditandai</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Skor PG Otomatis</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="statPgScore" class="text-2xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs font-medium text-slate-400">/ 40 benar</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Nilai Estimasi PG</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="statPgGrade" class="text-2xl font-extrabold text-nu-800">0.0</span>
+          <span class="text-xs font-medium text-slate-400">(skala 100 PG)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout Dua Kolom: Area Soal (Kiri/Utama) + Panel Navigasi Nomor Soal (Kanan) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Soal -->
+      <div class="lg:col-span-8 space-y-5">
+        <div id="questionsContainer"></div>
+
+        <!-- Bar Navigasi Bawah untuk Mode Satu Soal -->
+        <div id="singleNavBar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
+          <button type="button" id="btnPrev" onclick="navigateStep(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold text-slate-700 transition flex items-center gap-2">
+            <span>&larr;</span>
+            <span>Sebelumnya</span>
+          </button>
+
+          <div class="text-center">
+            <div id="positionIndicator" class="text-xs sm:text-sm font-bold text-slate-800">Soal 1 dari 45</div>
+            <div id="positionSubIndicator" class="text-[11px] text-slate-500">Pilihan Ganda No. 1</div>
+          </div>
+
+          <button type="button" id="btnNext" onclick="navigateStep(1)" class="px-4 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold text-white transition flex items-center gap-2">
+            <span>Selanjutnya</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Navigasi Nomor Soal -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs lg:sticky lg:top-20 no-print">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Navigasi Nomor Soal</h2>
+            <p class="text-xs text-slate-500">Klik nomor untuk melompat langsung ke soal</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-nu-50 text-nu-800 border border-nu-200">45 Butir</span>
+        </div>
+
+        <!-- Legenda Status -->
+        <div class="mt-3 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-nu-600 inline-block"></span>
+            <span>Terjawab</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-amber-400 inline-block"></span>
+            <span>Ragu-ragu</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-white border-2 border-slate-800 inline-block"></span>
+            <span>Soal Aktif</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block"></span>
+            <span>Belum Dijawab</span>
+          </div>
+        </div>
+
+        <!-- Grid Nomor Pilihan Ganda (1-40) -->
+        <div class="mt-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Pilihan Ganda (1–40)</span>
+            <span class="text-[11px] text-slate-400">A / B / C / D</span>
+          </div>
+          <div id="pgNavGrid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-56 overflow-y-auto nav-grid-scroll p-1 bg-slate-50/70 rounded-xl border border-slate-100"></div>
+        </div>
+
+        <!-- Grid Nomor Essay (1-5) -->
+        <div class="mt-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Essay / Uraian (1–5)</span>
+            <span class="text-[11px] text-slate-400">Jawaban Singkat/Uraian</span>
+          </div>
+          <div id="essayNavGrid" class="grid grid-cols-5 gap-2 p-1.5 bg-slate-50/70 rounded-xl border border-slate-100"></div>
+        </div>
+
+        <!-- Pemetaan Lingkup Materi -->
+        <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-[11px]">
+          <div class="font-bold text-slate-700 uppercase tracking-wider mb-1">Sebaran Kisi-Kisi</div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Sejarah Turunnya Al-Qur'an</span>
+            <span class="font-semibold">10 PG</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-600"></span>Hadis & Macam-Macamnya</span>
+            <span class="font-semibold">10 PG + 2 Essay</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-600"></span>Persatuan & Persaudaraan</span>
+            <span class="font-semibold">15 PG + 3 Essay</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-600"></span>Mim Sukun, Ra' & Lam</span>
+            <span class="font-semibold">5 PG</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-6 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <strong class="text-slate-700">SMP NU Al Ma'ruf Kudus</strong> — Penilaian Akhir Semester Ganjil Tahun Ajaran 2026/2027 • Mapel Alqur'an Hadis Kelas VIII (Penyusun: Abdur Rochim).
+      </div>
+      <div>
+        Aplikasi Web Mandiri (<code class="font-mono text-slate-700">index.html</code>) • Siap GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * DATA BANK SOAL PAS GANJIL ALQUR'AN HADIS KELAS VIII
+     * Pemetaan ketat sesuai kisi-kisi:
+     * - Lingkup 1 (Sejarah turunnya Al-Qur'an): PG 1, 2, 5, 6, 7, 11, 12, 18, 27, 30
+     * - Lingkup 2 (Hadis dan macam-macamnya): PG 3, 8, 9, 13, 14, 23, 24, 25, 26, 28 | Essay 1, 2
+     * - Lingkup 3 (Persatuan dan persaudaraan): PG 4, 10, 15, 17, 19, 21, 22, 29, 31, 32, 33, 34, 35, 36, 37 | Essay 3, 4, 5
+     * - Lingkup 4 (Hukum bacaan mim sukun, ra' dan lam): PG 16, 20, 38, 39, 40
+     */
+
+    const MATERI_META = {
+      1: {
+        name: "Sejarah Turunnya Al-Qur'an",
+        indicator: "Peserta didik dapat menjelaskan Sejarah turunnya Al-Qur'an",
+        badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200"
+      },
+      2: {
+        name: "Hadis dan Macam-Macamnya",
+        indicator: "Peserta didik dapat menjelaskan hadis dan macam-macam hadis",
+        badgeClass: "bg-sky-100 text-sky-800 border-sky-200"
+      },
+      3: {
+        name: "Persatuan dan Persaudaraan",
+        indicator: "Peserta didik dapat menjelaskan persatuan dan persaudaraan",
+        badgeClass: "bg-violet-100 text-violet-800 border-violet-200"
+      },
+      4: {
+        name: "Hukum Bacaan Mim Sukun, Ra' dan Lam",
+        indicator: "Peserta didik dapat menjelaskan hukum bacaan mim sukun, ra' dan lam",
+        badgeClass: "bg-amber-100 text-amber-800 border-amber-200"
+      }
+    };
+
+    const QUESTIONS = [
+      // ================= PILIHAN GANDA (1 - 40) =================
+      {
+        id: "PG-1", type: "PG", number: 1, materi: 1,
+        question: "Proses turunnya wahyu Al-Qur'an dari Allah Swt. kepada Nabi Muhammad saw. melalui perantara Malaikat Jibril a.s. secara berangsur-angsur disebut ....",
+        arabic: "نَزَلَ بِهِ الرُّوحُ الْأَمِينُ",
+        options: {
+          A: "Nuzulul Qur'an",
+          B: "Tadarus Qur'an",
+          C: "Jam'ul Qur'an",
+          D: "Tartilul Qur'an"
+        },
+        answer: "A",
+        explanation: "Istilah Nuzulul Qur'an merujuk pada turunnya Al-Qur'an dari Allah Swt. kepada Nabi Muhammad saw. melalui Malaikat Jibril. Turunnya secara berangsur-angsur (munajjaman) selama sekitar 22 tahun 2 bulan 22 hari memudahkan pemahaman, penghafalan, dan pengamalan umat."
+      },
+      {
+        id: "PG-2", type: "PG", number: 2, materi: 1,
+        question: "Wahyu pertama yang diterima oleh Nabi Muhammad saw. ketika berkhalwat di Gua Hira adalah Q.S. Al-'Alaq ayat 1–5 yang diawali dengan perintah ....",
+        arabic: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+        options: {
+          A: "Menunaikan zakat dan puasa",
+          B: "Membaca dengan menyebut nama Tuhan yang menciptakan",
+          C: "Berhijrah ke Kota Madinah",
+          D: "Menegakkan salat lima waktu"
+        },
+        answer: "B",
+        explanation: "Wahyu pertama (Q.S. Al-'Alaq [96]: 1–5) turun di Gua Hira pada malam 17 Ramadan / Lailatul Qadar dan dimulai dengan perintah 'Iqra'' (bacalah) dengan menyebut nama Rabb-mu yang menciptakan, menunjukkan tingginya kedudukan ilmu dalam Islam."
+      },
+      {
+        id: "PG-3", type: "PG", number: 3, materi: 2,
+        question: "Secara bahasa, kata 'hadis' memiliki beberapa arti, di antaranya adalah ....",
+        arabic: "الْحَدِيثُ",
+        options: {
+          A: "Tersembunyi, lama, dan rahasia",
+          B: "Baru, kabar atau berita, serta dekat",
+          C: "Kumpulan hukum waris dan muamalah",
+          D: "Bacaan panjang yang wajib dipanjangkan"
+        },
+        answer: "B",
+        explanation: "Secara etimologi (bahasa), hadis berarti al-jadid (baru, sebagai lawan dari al-qadim/terdahulu), al-khabar (kabar/berita yang disampaikan dari seseorang ke orang lain), dan al-qarib (dekat)."
+      },
+      {
+        id: "PG-4", type: "PG", number: 4, materi: 3,
+        question: "Dalam ajaran Islam, persaudaraan sesama umat Islam (sesama muslim) disebut dengan istilah ....",
+        arabic: "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ",
+        options: {
+          A: "Ukhuwah wathaniyah",
+          B: "Ukhuwah insaniyah",
+          C: "Ukhuwah islamiyah",
+          D: "Ukhuwah iqtishadiyah"
+        },
+        answer: "C",
+        explanation: "Ukhuwah Islamiyah adalah persaudaraan yang diikat oleh kesamaan akidah dan keimanan kepada Allah Swt., sebagaimana ditegaskan dalam Q.S. Al-Hujurat [49]: 10 bahwa sesungguhnya orang-orang mukmin itu bersaudara."
+      },
+      {
+        id: "PG-5", type: "PG", number: 5, materi: 1,
+        question: "Fase turunnya Al-Qur'an dibagi menjadi dua periode utama, yaitu periode Makkiyah dan Madaniyah. Ayat-ayat yang turun sebelum Nabi Muhammad saw. hijrah ke Madinah disebut ayat ....",
+        options: {
+          A: "Madaniyah",
+          B: "Makkiyah",
+          C: "Safriyah",
+          D: "Hajariyah"
+        },
+        answer: "B",
+        explanation: "Ayat Makkiyah adalah ayat-ayat yang turun sebelum Rasulullah saw. hijrah ke Madinah (meskipun ada yang turun di luar kota Mekah seperti Mina atau Arafah), umumnya pendek dan menekankan penguatan tauhid serta akhlak."
+      },
+      {
+        id: "PG-6", type: "PG", number: 6, materi: 1,
+        question: "Salah satu hikmah utama diturunkannya Al-Qur'an secara berangsur-angsur kepada Nabi Muhammad saw. adalah ....",
+        options: {
+          A: "Mempersulit para sahabat dalam mencatat ayat",
+          B: "Meneguhkan hati Nabi saw. dan memudahkan umat mengamalkannya",
+          C: "Menunda pemberlakuan syariat hingga wafatnya Nabi saw.",
+          D: "Mengubah isi wahyu sesuai keinginan penduduk setempat"
+        },
+        answer: "B",
+        explanation: "Sebagaimana dijelaskan dalam Q.S. Al-Furqan [25]: 32, Al-Qur'an diturunkan bertahap agar Allah meneguhkan (menguatkan) hati Nabi Muhammad saw. serta memudahkan para sahabat memahami, menghafal, dan melaksanakan ajarannya."
+      },
+      {
+        id: "PG-7", type: "PG", number: 7, materi: 1,
+        question: "Pengumpulan Al-Qur'an menjadi satu mushaf yang resmi dan dibukukan secara sistematis pada masa Khulafaur Rasyidin pertama kali diprakarsai atas usul sahabat Umar bin Khattab pada masa pemerintahan Khalifah ....",
+        options: {
+          A: "Abu Bakar Ash-Shiddiq r.a.",
+          B: "Umar bin Khattab r.a.",
+          C: "Utsman bin Affan r.a.",
+          D: "Ali bin Abi Thalib r.a."
+        },
+        answer: "A",
+        explanation: "Setelah banyak penghafal Al-Qur'an gugur dalam Perang Yamamah, Umar bin Khattab mengusulkan kepada Khalifah Abu Bakar Ash-Shiddiq agar ayat-ayat Al-Qur'an dikumpulkan dalam satu mushaf, lalu ditugaskan kepada Zaid bin Tsabit r.a."
+      },
+      {
+        id: "PG-8", type: "PG", number: 8, materi: 2,
+        question: "Segala sesuatu yang disandarkan kepada Nabi Muhammad saw. baik berupa perkataan, perbuatan, ketetapan (taqrir), maupun sifat fisik dan akhlak disebut ....",
+        options: {
+          A: "Hadis secara istilah",
+          B: "Ijma' ulama",
+          C: "Qiyas syar'i",
+          D: "Asbabun nuzul"
+        },
+        answer: "A",
+        explanation: "Secara terminologi (istilah), hadis adalah segala sesuatu yang disandarkan kepada Nabi Muhammad saw. baik berupa ucapan (qauli), perbuatan (fi'li), persetujuan/ketetapan (taqriri), maupun sifat-sifat beliau."
+      },
+      {
+        id: "PG-9", type: "PG", number: 9, materi: 2,
+        question: "Hadis yang bersumber dari perkataan atau ucapan Nabi Muhammad saw. dalam berbagai kesempatan disebut hadis ....",
+        options: {
+          A: "Fi'liyah",
+          B: "Qauliyah",
+          C: "Taqririyah",
+          D: "Hamiyah"
+        },
+        answer: "B",
+        explanation: "Hadis Qauliyah adalah hadis yang berupa perkataan atau sabda Nabi Muhammad saw. yang didengar dan diriwayatkan oleh para sahabat, seperti sabda beliau tentang niat atau menuntut ilmu."
+      },
+      {
+        id: "PG-10", type: "PG", number: 10, materi: 3,
+        question: "Potongan ayat berikut ini mengajak manusia untuk saling mengenal dan saling menghormati perbedaan suku dan bangsa:\n",
+        arabic: "يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا",
+        options: {
+          A: "Q.S. Al-Baqarah [2]: 183",
+          B: "Q.S. Al-Hujurat [49]: 13",
+          C: "Q.S. An-Nas [114]: 1",
+          D: "Q.S. Al-Kafirun [109]: 6"
+        },
+        answer: "B",
+        explanation: "Potongan ayat tersebut berasal dari Q.S. Al-Hujurat [49]: 13 yang menjelaskan bahwa Allah menciptakan manusia dari laki-laki dan perempuan serta menjadikannya berbangsa-bangsa dan bersuku-suku agar saling mengenal (lita'arafu), bukan saling merendahkan."
+      },
+      {
+        id: "PG-11", type: "PG", number: 11, materi: 1,
+        question: "Pada masa pemerintahan Khalifah Utsman bin Affan r.a., dilakukan penyalinan dan penyeragaman mushaf Al-Qur'an yang dikenal dengan istilah ....",
+        options: {
+          A: "Mushaf Al-Imam / Mushaf Utsmani",
+          B: "Kitab Shahihain",
+          C: "Lembaran Suhuf Ibrahim",
+          D: "Mushaf Tafsir Jalalain"
+        },
+        answer: "A",
+        explanation: "Khalifah Utsman bin Affan menyatukan bacaan (qira'at) umat Islam dengan menyalin mushaf induk dari masa Abu Bakar (yang disimpan Hafshah binti Umar) menjadi beberapa salinan resmi yang disebut Mushaf Utsmani / Mushaf Al-Imam."
+      },
+      {
+        id: "PG-12", type: "PG", number: 12, materi: 1,
+        question: "Ciri umum ayat-ayat Madaniyah dibandingkan ayat-ayat Makkiyah antara lain adalah ....",
+        options: {
+          A: "Ayatnya selalu pendek-pendek dan hanya membahas kisah nabi terdahulu",
+          B: "Banyak mengatur hukum kemasyarakatan, ibadah sosial, jihad, dan berdialog dengan Ahli Kitab",
+          C: "Turun seluruhnya di Kota Mekah sebelum peristiwa Isra Mi'raj",
+          D: "Tidak pernah menggunakan seruan 'Ya ayyuhalladzina amanu'"
+        },
+        answer: "B",
+        explanation: "Setelah hijrah ke Madinah, masyarakat Islam mulai membentuk tatanan sosial dan pemerintahan, sehingga ayat Madaniyah banyak memuat ketentuan hukum, muamalah, kemasyarakatan, dan sering diawali panggilan 'Ya ayyuhalladzina amanu' (Wahai orang-orang yang beriman)."
+      },
+      {
+        id: "PG-13", type: "PG", number: 13, materi: 2,
+        question: "Sikap diam atau membiarkan suatu perbuatan yang dilakukan sahabat di hadapan Nabi Muhammad saw. tanpa celaan atau larangan disebut hadis ....",
+        options: {
+          A: "Qauliyah",
+          B: "Fi'liyah",
+          C: "Taqririyah",
+          D: "Qudsi"
+        },
+        answer: "C",
+        explanation: "Hadis Taqririyah adalah ketetapan atau persetujuan Nabi Muhammad saw. terhadap ucapan atau perbuatan sahabat yang beliau ketahui atau beliau saksikan, sehingga hal tersebut dianggap dibolehkan oleh syariat."
+      },
+      {
+        id: "PG-14", type: "PG", number: 14, materi: 2,
+        question: "Contoh hadis Fi'liyah dalam kehidupan sehari-hari adalah ....",
+        options: {
+          A: "Sabda Nabi saw. tentang keutamaan sedekah",
+          B: "Tata cara wudhu dan salat yang dicontohkan langsung oleh Nabi Muhammad saw.",
+          C: "Persetujuan Nabi saw. ketika sahabat memakan daging biawak",
+          D: "Pujian Nabi saw. terhadap sahabat yang rajin membaca Al-Qur'an"
+        },
+        answer: "B",
+        explanation: "Hadis Fi'liyah adalah hadis yang berupa perbuatan Nabi Muhammad saw., seperti cara beliau berwudhu, melaksanakan salat, atau menunaikan manasik haji yang disaksikan dan diceritakan para sahabat."
+      },
+      {
+        id: "PG-15", type: "PG", number: 15, materi: 3,
+        question: "Persaudaraan sesama warga negara atau sebangsa dan setanah air tanpa membedakan agama dan suku disebut ....",
+        options: {
+          A: "Ukhuwah Islamiyah",
+          B: "Ukhuwah Wathaniyah",
+          C: "Ukhuwah Insaniyah / Basyariyah",
+          D: "Ukhuwah Fi'awiyah"
+        },
+        answer: "B",
+        explanation: "Ukhuwah Wathaniyah adalah persaudaraan kebangsaan atau setanah air yang mempersatukan seluruh warga negara dalam menjaga keutuhan, keadilan, dan kedamaian bangsa."
+      },
+      {
+        id: "PG-16", type: "PG", number: 16, materi: 4,
+        question: "Hukum bacaan mim sukun (مْ) terbagi menjadi tiga macam, kecuali ....",
+        arabic: "مْ",
+        options: {
+          A: "Idgham mimi (mutamatsilain)",
+          B: "Ikhfa syafawi",
+          C: "Idzhar syafawi",
+          D: "Iqlab"
+        },
+        answer: "D",
+        explanation: "Hukum mim sukun (مْ) ada tiga: Idgham Mimi (bertemu م), Ikhfa Syafawi (bertemu ب), dan Idzhar Syafawi (bertemu huruf hijaiyah selain م dan ب). Adapun Iqlab adalah hukum nun sukun atau tanwin bertemu huruf ba (ب)."
+      },
+      {
+        id: "PG-17", type: "PG", number: 17, materi: 3,
+        question: "Perilaku yang mencerminkan ukhuwah insaniyah (persaudaraan kemanusiaan) di lingkungan sekolah adalah ....",
+        options: {
+          A: "Menolong teman yang jatuh di jalan meskipun berbeda keyakinan",
+          B: "Hanya mau bekerja sama dengan teman satu daerah asal",
+          C: "Mengejek logat bahasa teman dari luar pulau",
+          D: "Memilih-milih teman berdasarkan status ekonomi keluarga"
+        },
+        answer: "A",
+        explanation: "Ukhuwah Insaniyah (Basyariyah) didasari nilai kemanusiaan universal bahwa semua manusia adalah makhluk ciptaan Allah yang patut saling menghormati, menolong dalam kebaikan, dan berbuat adil."
+      },
+      {
+        id: "PG-18", type: "PG", number: 18, materi: 1,
+        question: "Tempat pertama kali Nabi Muhammad saw. menerima wahyu Al-Qur'an dan menyendiri untuk merenungkan kebesaran Allah Swt. adalah ....",
+        options: {
+          A: "Gua Tsur",
+          B: "Gua Hira",
+          C: "Masjid Nabawi",
+          D: "Bukit Uhud"
+        },
+        answer: "B",
+        explanation: "Gua Hira yang terletak di Jabal Nur (sebelah timur laut Kota Mekah) adalah tempat Nabi Muhammad saw. bertahannuts (beribadah/merenung) dan menerima wahyu pertama dari Allah Swt."
+      },
+      {
+        id: "PG-19", type: "PG", number: 19, materi: 3,
+        question: "Apabila terjadi perselisihan atau kesalahpahaman antarteman di kelas, sikap yang paling tepat sesuai ajaran persatuan dalam Islam adalah ....",
+        options: {
+          A: "Memperkeruh suasana dengan menyebarkan kabar yang belum pasti",
+          B: "Mendamaikan (ishlah) dengan adil dan saling memaafkan",
+          C: "Memihak teman yang paling akrab tanpa melihat kebenaran",
+          D: "Membiarkan permusuhan berlarut-larut agar tidak repot"
+        },
+        answer: "B",
+        explanation: "Q.S. Al-Hujurat [49]: 10 menganjurkan untuk mendamaikan (fa-ashlihu baina akhawaikum) di antara saudara yang berselisih serta bertakwa kepada Allah agar mendapat rahmat."
+      },
+      {
+        id: "PG-20", type: "PG", number: 20, materi: 4,
+        question: "Hukum bacaan Ikhfa Syafawi terjadi apabila mim sukun (مْ) bertemu dengan huruf ....",
+        arabic: "تَرْمِيهِمْ بِحِجَارَةٍ",
+        options: {
+          A: "Mim (م)",
+          B: "Ba (ب)",
+          C: "Wawu (و)",
+          D: "Ta (ت)"
+        },
+        answer: "B",
+        explanation: "Ikhfa Syafawi terjadi ketika mim sukun (مْ) bertemu huruf ba (ب), dibaca samar di bibir dengan dengung (ghunnah) sekitar 2 harakat, seperti pada lafal تَرْمِيهِمْ بِحِجَارَةٍ."
+      },
+      {
+        id: "PG-21", type: "PG", number: 21, materi: 3,
+        question: "Salah satu dampak negatif dari sikap fanatisme sempit (ashabiyah) dan perpecahan dalam kehidupan bermasyarakat adalah ....",
+        options: {
+          A: "Terciptanya kerukunan dan gotong royong",
+          B: "Melemahnya kekuatan bersama dan munculnya permusuhan",
+          C: "Meningkatnya rasa saling percaya antarwarga",
+          D: "Tumbuhnya sikap empati lintas golongan"
+        },
+        answer: "B",
+        explanation: "Perpecahan dan sikap saling merendahkan melemahkan persatuan umat dan bangsa, memicu permusuhan, serta menghambat kemajuan bersama."
+      },
+      {
+        id: "PG-22", type: "PG", number: 22, materi: 3,
+        question: "Larangan saling mengolok-olok, memanggil dengan gelar yang buruk, dan berburuk sangka dalam pergaulan terdapat dalam surah ....",
+        arabic: "وَلَا تَنَابَزُوا بِالْأَلْقَابِ",
+        options: {
+          A: "Q.S. Al-Hujurat [49]: 11–12",
+          B: "Q.S. Al-Lahab [111]: 1–5",
+          C: "Q.S. Al-Ma'un [107]: 1–7",
+          D: "Q.S. Quraisy [106]: 1–4"
+        },
+        answer: "A",
+        explanation: "Larangan saling menghina/mengolok-olok, mencela diri sendiri, memanggil dengan gelar buruk (al-alqab), menjauhi banyak prasangka (dzan), dan mencari-cari kesalahan orang lain (tajassus) termuat dalam Q.S. Al-Hujurat [49]: 11–12."
+      },
+      {
+        id: "PG-23", type: "PG", number: 23, materi: 2,
+        question: "Berdasarkan tingkat kekuatan/kualitas penerimaannya, hadis dibagi menjadi tiga kategori utama, yaitu ....",
+        options: {
+          A: "Shahih, Hasan, dan Dhaif",
+          B: "Mutawatir, Masyhur, dan Aziz",
+          C: "Qauli, Fi'li, dan Taqriri",
+          D: "Makki, Madani, dan Qudsi"
+        },
+        answer: "A",
+        explanation: "Ditinjau dari segi kualitas/maqbul atau mardud-nya, hadis terbagi menjadi Hadis Shahih (terpenuhi syarat ketersambungan sanad, keadilan dan kedhabitan perawi, tanpa syadz dan illat), Hadis Hasan, dan Hadis Dhaif (lemah)."
+      },
+      {
+        id: "PG-24", type: "PG", number: 24, materi: 2,
+        question: "Hadis yang rawinya adil dan dhabit (kuat hafalannya), sanadnya bersambung, tidak mengandung kejanggalan (syadz) maupun cacat tersembunyi (illat), namun tingkat kedhabitannya sedikit di bawah hadis shahih disebut hadis ....",
+        options: {
+          A: "Shahih",
+          B: "Hasan",
+          C: "Dhaif",
+          D: "Maudhu'"
+        },
+        answer: "B",
+        explanation: "Hadis Hasan memenuhi syarat-syarat hadis shahih, tetapi tingkat ketelitian/kekuatan hafalan (dhabth) sebagian perawinya berada satu tingkat di bawah hadis shahih, sehingga tetap dapat dijadikan hujjah (dalil)."
+      },
+      {
+        id: "PG-25", type: "PG", number: 25, materi: 2,
+        question: "Hadis yang tidak memenuhi satu atau lebih syarat hadis shahih maupun hadis hasan sehingga kedudukannya lemah disebut hadis ....",
+        options: {
+          A: "Mutawatir",
+          B: "Shahih Lidzatihi",
+          C: "Dhaif",
+          D: "Marfu'"
+        },
+        answer: "C",
+        explanation: "Hadis Dhaif adalah hadis yang kehilangan salah satu atau beberapa syarat hadis maqbul (diterima), misalnya sanadnya terputus atau perawinya lemah hafalannya/keadilannya."
+      },
+      {
+        id: "PG-26", type: "PG", number: 26, materi: 2,
+        question: "Hadis yang diriwayatkan oleh sejumlah besar perawi pada setiap tingkatan sanad yang menurut adat/kebiasaan mustahil mereka bersepakat untuk berdusta disebut hadis ....",
+        options: {
+          A: "Mutawatir",
+          B: "Ahad",
+          C: "Gharib",
+          D: "Mursal"
+        },
+        answer: "A",
+        explanation: "Ditinjau dari jumlah perawi pada tiap thabaqah (tingkatan), hadis terbagi menjadi Mutawatir (diriwayatkan oleh banyak perawi yang mustahil berdusta) dan Ahad."
+      },
+      {
+        id: "PG-27", type: "PG", number: 27, materi: 1,
+        question: "Periode turunnya Al-Qur'an di Mekah berlangsung kurang lebih selama ....",
+        options: {
+          A: "5 tahun",
+          B: "10 tahun",
+          C: "13 tahun",
+          D: "20 tahun"
+        },
+        answer: "C",
+        explanation: "Nabi Muhammad saw. berdakwah di Mekah selama kurang lebih 13 tahun sebelum hijrah ke Madinah, kemudian dilanjutkan sekitar 10 tahun di Madinah."
+      },
+      {
+        id: "PG-28", type: "PG", number: 28, materi: 2,
+        question: "Unsur rangkaian periwayat yang menyampaikan hadis dari sumber asalnya hingga sampai kepada pencatat/pembuku hadis disebut ....",
+        arabic: "السَّنَدُ وَالْمَتْنُ",
+        options: {
+          A: "Matan",
+          B: "Sanad",
+          C: "Rawi",
+          D: "Syarah"
+        },
+        answer: "B",
+        explanation: "Sanad adalah rantai atau silsilah para perawi yang menyampaikan matan hadis dari Rasulullah saw., sedangkan matan adalah isi atau teks perkataan/perbuatan yang disampaikan."
+      },
+      {
+        id: "PG-29", type: "PG", number: 29, materi: 3,
+        question: "Sikap saling menghormati dan bekerja sama dalam kebaikan dan ketakwaan di tengah keberagaman masyarakat Indonesia merupakan wujud pengamalan nilai ....",
+        options: {
+          A: "Persatuan dan persaudaraan",
+          B: "Sombong dan merendahkan sesama",
+          C: "Egoisme dan mementingkan diri sendiri",
+          D: "Berprasangka buruk kepada tetangga"
+        },
+        answer: "A",
+        explanation: "Persatuan dan persaudaraan menumbuhkan sikap saling menghormati, tolong-menolong dalam kebaikan, serta menjaga kerukunan hidup bermasyarakat."
+      },
+      {
+        id: "PG-30", type: "PG", number: 30, materi: 1,
+        question: "Wahyu terakhir yang turun kepada Nabi Muhammad saw. sebagai penegasan kesempurnaan agama Islam dan nikmat Allah adalah Q.S. Al-Ma'idah ayat 3 yang berbunyi:\n",
+        arabic: "الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي",
+        options: {
+          A: "Di Gua Hira pada awal kenabian",
+          B: "Di Padang Arafah saat Haji Wada'",
+          C: "Di Kota Thaif saat berdakwah",
+          D: "Di Gua Tsur saat perjalanan hijrah"
+        },
+        answer: "B",
+        explanation: "Q.S. Al-Ma'idah [5]: 3 turun pada sore hari Arafah ketika Rasulullah saw. melaksanakan Haji Wada' (haji perpisahan), menandakan sempurnanya syariat Islam dan nikmat Allah Swt."
+      },
+      {
+        id: "PG-31", type: "PG", number: 31, materi: 3,
+        question: "Dalam Q.S. Al-Hujurat [49]: 12, umat Islam diperingatkan untuk menjauhi prasangka (dzan) karena ....",
+        arabic: "إِنَّ بَعْضَ الظَّنِّ إِثْمٌ",
+        options: {
+          A: "Semua prasangka selalu bernilai pahala",
+          B: "Sebagian prasangka itu adalah dosa",
+          C: "Prasangka hanya berlaku pada waktu malam",
+          D: "Prasangka tidak memengaruhi persaudaraan"
+        },
+        answer: "B",
+        explanation: "Potongan ayat إِنَّ بَعْضَ الظَّنِّ إِثْمٌ (inna ba'dhadh-dhanni itsmun) menegaskan bahwa sebagian prasangka (terutama prasangka buruk tanpa bukti) merupakan perbuatan dosa yang dapat merusak persaudaraan."
+      },
+      {
+        id: "PG-32", type: "PG", number: 32, materi: 3,
+        question: "Perbuatan mencari-cari kesalahan atau aib orang lain dalam Q.S. Al-Hujurat [49]: 12 disebut dengan istilah ....",
+        arabic: "وَلَا تَجَسَّسُوا",
+        options: {
+          A: "Tajassus",
+          B: "Ta'aruf",
+          C: "Tawadhu'",
+          D: "Tabayyun"
+        },
+        answer: "A",
+        explanation: "Kata وَلَا تَجَسَّسُوا (wa la tajassasu) berarti 'dan janganlah kamu mencari-cari keburukan/kesalahan orang lain' (tajassus), yang berdampingan dengan larangan menggunjing (ghibah)."
+      },
+      {
+        id: "PG-33", type: "PG", number: 33, materi: 3,
+        question: "Menggunjing atau membicarakan kejelekan seseorang di belakangnya padahal jika ia mengetahui hal itu ia tidak menyukainya disebut ....",
+        arabic: "وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا",
+        options: {
+          A: "Ghibah",
+          B: "Qana'ah",
+          C: "Amanah",
+          D: "Istiqamah"
+        },
+        answer: "A",
+        explanation: "Ghibah adalah menyebut atau membicarakan keburukan saudara kita saat ia tidak ada di tempat, yang dalam Q.S. Al-Hujurat [49]: 12 diibaratkan seperti memakan daging saudaranya sendiri yang sudah mati."
+      },
+      {
+        id: "PG-34", type: "PG", number: 34, materi: 3,
+        question: "Meneliti dan memverifikasi kebenaran suatu berita atau informasi sebelum menyebarkannya agar tidak menimbulkan fitnah dan perpecahan disebut ....",
+        options: {
+          A: "Tabayyun",
+          B: "Takabbur",
+          C: "Namimah",
+          D: "Riya'"
+        },
+        answer: "A",
+        explanation: "Tabayyun berarti mencari kejelasan dan memastikan kebenaran informasi secara teliti (sebagaimana prinsip dalam Q.S. Al-Hujurat [49]: 6) sehingga mencegah kesalahpahaman dan perpecahan."
+      },
+      {
+        id: "PG-35", type: "PG", number: 35, materi: 3,
+        question: "Orang yang paling mulia di sisi Allah Swt. menurut Q.S. Al-Hujurat [49]: 13 adalah orang yang ....",
+        arabic: "إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ",
+        options: {
+          A: "Paling banyak hartanya dan paling tinggi jabatannya",
+          B: "Paling bertakwa kepada Allah Swt.",
+          C: "Berasal dari kabilah paling besar",
+          D: "Memiliki postur tubuh paling kuat"
+        },
+        answer: "B",
+        explanation: "Ayat إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ menegaskan bahwa kemuliaan seseorang di sisi Allah Swt. diukur dari ketakwaannya (atqakum), bukan keturunan, harta, atau status sosial."
+      },
+      {
+        id: "PG-36", type: "PG", number: 36, materi: 3,
+        question: "Contoh penerapan persatuan dan persaudaraan di lingkungan madrasah adalah ....",
+        options: {
+          A: "Membentuk kelompok eksklusif dan menjauhi teman yang berbeda pendapat",
+          B: "Bekerja bakti membersihkan kelas bersama dan saling membantu saat kesulitan belajar",
+          C: "Menyembunyikan buku pelajaran milik teman sekelas",
+          D: "Menertawakan teman yang salah menjawab pertanyaan guru"
+        },
+        answer: "B",
+        explanation: "Kerja bakti bersama dan saling membantu dalam kesulitan belajar memperkuat solidaritas, kepedulian, dan persaudaraan antarsiswa di madrasah."
+      },
+      {
+        id: "PG-37", type: "PG", number: 37, materi: 3,
+        question: "Sikap yang harus dihindari agar ukhuwah (persaudaraan) tetap terjaga adalah ....",
+        options: {
+          A: "Saling memaafkan kesalahan sesama",
+          B: "Saling menghargai pendapat orang lain",
+          C: "Saling mencela dan memanggil dengan julukan buruk",
+          D: "Saling mendoakan dalam kebaikan"
+        },
+        answer: "C",
+        explanation: "Saling mencela dan memanggil dengan gelar/julukan buruk merusak kehormatan sesama dan memicu pertengkaran, sehingga dilarang tegas dalam Q.S. Al-Hujurat [49]: 11."
+      },
+      {
+        id: "PG-38", type: "PG", number: 38, materi: 4,
+        question: "Hukum bacaan Idgham Mimi (Idgham Mutamatsilain) terjadi apabila mim sukun (مْ) bertemu dengan huruf ....",
+        arabic: "وَلَهُمْ مَا يَشْتَهُونَ",
+        options: {
+          A: "Mim berharakat (م)",
+          B: "Ba berharakat (ب)",
+          C: "Sin berharakat (س)",
+          D: "Lam berharakat (ل)"
+        },
+        answer: "A",
+        explanation: "Idgham Mimi terjadi ketika mim sukun (مْ) bertemu dengan huruf mim (م), sehingga kedua huruf melebur menjadi satu mim yang bertasydid dan dibaca dengung (ghunnah) 2 harakat, contohnya وَلَهُمْ مَا."
+      },
+      {
+        id: "PG-39", type: "PG", number: 39, materi: 4,
+        question: "Hukum bacaan huruf Ra' (ر) terbagi menjadi Tafkhim (tebal), Tarqiq (tipis), dan Jawazul Wajhain (boleh tebal/tipis). Huruf Ra' dibaca Tafkhim (tebal) pada keadaan berikut, kecuali ....",
+        arabic: "رَبِّ اغْفِرْ لِي",
+        options: {
+          A: "Ra' berharakat fathah atau dhammah",
+          B: "Ra' sukun didahului huruf berharakat fathah atau dhammah",
+          C: "Ra' sukun karena waqaf didahului huruf sukun selain ya' dan sebelumnya fathah/dhammah",
+          D: "Ra' berharakat kasrah asli yang tidak didahului huruf isti'la'"
+        },
+        answer: "D",
+        explanation: "Ra' yang berharakat kasrah asli dibaca Tarqiq (tipis), sedangkan Ra' berharakat fathah/dhammah atau sukun setelah fathah/dhammah dibaca Tafkhim (tebal)."
+      },
+      {
+        id: "PG-40", type: "PG", number: 40, materi: 4,
+        question: "Hukum bacaan Lam pada lafal Allah (اللّٰهُ) dibaca Tafkhim (tebal) apabila didahului oleh huruf berharakat ....",
+        arabic: "وَاللّٰهُ غَفُورٌ رَحِيمٌ",
+        options: {
+          A: "Kasrah",
+          B: "Fathah atau dhammah",
+          C: "Tanwin kasratain saja",
+          D: "Sukun yang didahului kasrah"
+        },
+        answer: "B",
+        explanation: "Lam jalalah (اللّٰهُ) dibaca Tafkhim (tebal) apabila huruf sebelumnya berharakat fathah atau dhammah, sedangkan bila huruf sebelumnya berharakat kasrah maka dibaca Tarqiq (tipis), seperti بِسْمِ اللّٰهِ."
+      },
+
+      // ================= ESSAY / URAIAN (1 - 5) =================
+      {
+        id: "ESSAY-1", type: "ESSAY", number: 1, materi: 2,
+        question: "Jelaskan pengertian hadis secara bahasa dan istilah, serta sebutkan dua macam hadis berdasarkan sumber/bentuknya beserta contohnya!",
+        arabic: "عَنْ أَمِيرِ الْمُؤْمِنِينَ أَبِي حَفْصٍ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ...",
+        rubric: [
+          "Bahasa: berarti baru (al-jadid), kabar/berita (al-khabar), atau dekat (al-qarib).",
+          "Istilah: segala sesuatu yang disandarkan kepada Nabi Muhammad saw. baik berupa perkataan, perbuatan, ketetapan (taqrir), maupun sifat.",
+          "Dua macam & contoh: (1) Qauliyah (perkataan Nabi saw., misal sabda tentang niat), (2) Fi'liyah (perbuatan Nabi saw., misal cara beliau salat/berwudhu), atau (3) Taqririyah (ketetapan/persetujuan Nabi saw. atas perbuatan sahabat)."
+        ],
+        explanation: "Guru menilai ketepatan definisi bahasa dan istilah hadis, serta kesesuaian antara jenis hadis yang disebutkan (Qauliyah/Fi'liyah/Taqririyah) dengan contohnya."
+      },
+      {
+        id: "ESSAY-2", type: "ESSAY", number: 2, materi: 2,
+        question: "Mengapa seorang muslim perlu mengetahui macam-macam hadis (seperti hadis shahih, hasan, dan dhaif) dalam mengamalkan ajaran Islam? Jelaskan secara singkat!",
+        rubric: [
+          "Mengetahui tingkat keabsahan/kekuatan riwayat agar tidak mudah mengamalkan riwayat yang lemah atau palsu tanpa dasar.",
+          "Menjadi pedoman dalam memilih dalil yang kuat (shahih atau hasan) sebagai landasan ibadah dan akhlak.",
+          "Menjaga kemurnian ajaran Islam sesuai yang benar-benar berasal dari Rasulullah saw."
+        ],
+        explanation: "Penekanan pada aspek kehati-hatian ilmiah dan keagamaan (tsubut/keotentikan riwayat) sehingga ibadah dan pemahaman agama berdiri di atas dalil yang dapat dipertanggungjawabkan."
+      },
+      {
+        id: "ESSAY-3", type: "ESSAY", number: 3, materi: 3,
+        question: "Jelaskan makna persaudaraan (ukhuwah) dalam Islam dan tuliskan 3 (tiga) perilaku terpuji yang harus dijauhi berdasarkan Q.S. Al-Hujurat ayat 11–12 agar persatuan tetap terjaga!",
+        arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ",
+        rubric: [
+          "Makna ukhuwah: ikatan persaudaraan dan kasih sayang yang menumbuhkan sikap saling menghormati, menolong, dan menjaga persatuan.",
+          "Tiga perilaku yang harus dijauhi dari Q.S. Al-Hujurat [49]: 11–12 (pilih minimal 3): (a) saling mengolok-olok/mengejek, (b) saling mencela, (c) memanggil dengan gelar buruk (al-alqab), (d) banyak berprasangka buruk (dzan), (e) mencari-cari kesalahan orang lain (tajassus), atau (f) menggunjing/ghibah."
+        ],
+        explanation: "Jawaban yang baik mengaitkan makna ukhuwah dengan larangan-larangan spesifik dalam Q.S. Al-Hujurat [49]: 11–12 sebagai benteng pencegah konflik sosial."
+      },
+      {
+        id: "ESSAY-4", type: "ESSAY", number: 4, materi: 3,
+        question: "Bagaimana cara menerapkan sikap persatuan dan persaudaraan di lingkungan SMP NU Al Ma'ruf Kudus baik terhadap sesama teman muslim maupun warga sekolah yang berbeda latar belakang? Berikan 2 contoh konkret!",
+        rubric: [
+          "Menumbuhkan sikap saling menghargai, toleransi, rukun, dan menjauhi perundungan/ejekan.",
+          "Contoh konkret (minimal 2): (1) bekerja sama/gotong royong membersihkan kelas atau kegiatan madrasah, (2) membantu teman yang kesulitan pelajaran atau tertimpa musibah, (3) menyelesaikan perbedaan pendapat dengan musyawarah dan saling memaafkan."
+        ],
+        explanation: "Jawaban dinilai dari relevansi contoh nyata di lingkungan sekolah/madrasah dan cerminan nilai persaudaraan."
+      },
+      {
+        id: "ESSAY-5", type: "ESSAY", number: 5, materi: 3,
+        question: "Jelaskan maksud dari potongan firman Allah dalam Q.S. Al-Hujurat ayat 13: 'وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا' serta kaitannya dengan menjaga persatuan!",
+        arabic: "وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا",
+        rubric: [
+          "Artinya: 'dan Kami jadikan kamu berbangsa-bangsa dan bersuku-suku supaya kamu saling kenal-mengenal'.",
+          "Maksud & kaitan dengan persatuan: perbedaan suku, bangsa, dan asal-usul adalah sunnatullah/ketetapan Allah bukan untuk saling menyombongkan atau memusuhi, melainkan agar saling mengenal, memahami, dan bekerja sama memperkuat persatuan."
+        ],
+        explanation: "Peserta didik memahami bahwa keberagaman suku dan bangsa bertujuan lita'arafu (saling mengenal dan menguatkan), sehingga memperkuat persatuan."
+      }
+    ];
+
+    // ================= STATE APLIKASI =================
+    const STORAGE_KEY = "pas_quran_hadis_kls8_nu_kudus_2026_v1";
+
+    let state = {
+      answers: {},       // { "PG-1": "A", "ESSAY-1": "..." }
+      doubts: {},        // { "PG-1": true }
+      currentId: "PG-1",
+      filterMateri: "ALL",
+      filterJenis: "ALL",
+      displayMode: "single", // "single" | "list"
+      teacherMode: false,
+      showAllSolutions: false,
+      revealedIds: {}    // { "PG-1": true } ketika tombol pembahasan per soal diklik
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            answers: parsed.answers || {},
+            doubts: parsed.doubts || {},
+            revealedIds: parsed.revealedIds || {}
+          };
+        }
+      } catch (err) {
+        console.warn("Gagal memuat penyimpanan lokal:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Gagal menyimpan ke penyimpanan lokal:", err);
+      }
+    }
+
+    function showToast(msg, type = "success") {
+      const banner = document.getElementById("toastBanner");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      icon.textContent = type === "warn" ? "!" : "✓";
+      icon.className = type === "warn" ? "text-amber-400 font-bold text-base" : "text-emerald-400 font-bold text-base";
+      banner.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2800);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").classList.add("hidden");
+    }
+
+    function toggleGuideModal(show) {
+      const modal = document.getElementById("guideModal");
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmResetAnswers() {
+      state.answers = {};
+      state.doubts = {};
+      state.revealedIds = {};
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast("Semua jawaban dan tanda ragu-ragu telah direset.");
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        const matchMateri = state.filterMateri === "ALL" || String(q.materi) === String(state.filterMateri);
+        const matchJenis = state.filterJenis === "ALL" || q.type === state.filterJenis;
+        return matchMateri && matchJenis;
+      });
+    }
+
+    function ensureCurrentInFiltered() {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return null;
+      const exists = filtered.some(q => q.id === state.currentId);
+      if (!exists) {
+        state.currentId = filtered[0].id;
+      }
+      return filtered;
+    }
+
+    function applyFilters() {
+      state.filterMateri = document.getElementById("filterMateri").value;
+      state.filterJenis = document.getElementById("filterJenis").value;
+      ensureCurrentInFiltered();
+      saveState();
+      renderAll();
+    }
+
+    function setDisplayMode(mode) {
+      state.displayMode = mode;
+      const btnSingle = document.getElementById("btnModeSingle");
+      const btnList = document.getElementById("btnModeList");
+      if (mode === "single") {
+        btnSingle.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-nu-800 shadow-2xs transition";
+        btnList.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      } else {
+        btnList.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-nu-800 shadow-2xs transition";
+        btnSingle.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleTeacherMode() {
+      state.teacherMode = !state.teacherMode;
+      if (!state.teacherMode) {
+        state.showAllSolutions = false;
+      }
+      saveState();
+      updateTeacherToolbarUI();
+      renderAll();
+      showToast(state.teacherMode ? "Mode Pembahasan Guru aktif." : "Mode Pembahasan Guru dinonaktifkan.");
+    }
+
+    function toggleShowAllSolutions() {
+      state.showAllSolutions = !state.showAllSolutions;
+      saveState();
+      updateTeacherToolbarUI();
+      renderAll();
+    }
+
+    function toggleSingleSolution(qId) {
+      state.revealedIds[qId] = !state.revealedIds[qId];
+      saveState();
+      renderQuestions();
+    }
+
+    function updateTeacherToolbarUI() {
+      const btn = document.getElementById("btnTeacherMode");
+      const dot = document.getElementById("teacherModeDot");
+      const label = document.getElementById("teacherModeLabel");
+      const btnAll = document.getElementById("btnShowAllSolutions");
+
+      if (state.teacherMode) {
+        btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 bg-nu-700 text-white border-nu-800 shadow-xs";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-300";
+        label.textContent = "Mode Pembahasan Guru: ON";
+        btnAll.classList.remove("hidden");
+        btnAll.textContent = state.showAllSolutions ? "Ringkas Pembahasan" : "Tampilkan Semua Pembahasan";
+      } else {
+        btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-2 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+        label.textContent = "Mode Pembahasan Guru: OFF";
+        btnAll.classList.add("hidden");
+      }
+    }
+
+    function selectPgOption(qId, optKey) {
+      if (state.answers[qId] === optKey) {
+        // Klik ulang opsi yang sama bisa membatalkan pilihan atau mempertahankan
+        delete state.answers[qId];
+      } else {
+        state.answers[qId] = optKey;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function updateEssayAnswer(qId, val) {
+      if (val.trim().length > 0) {
+        state.answers[qId] = val;
+      } else {
+        delete state.answers[qId];
+      }
+      saveState();
+      updateStats();
+      updateNavGrids();
+    }
+
+    function toggleDoubt(qId) {
+      if (state.doubts[qId]) {
+        delete state.doubts[qId];
+      } else {
+        state.doubts[qId] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function goToQuestion(qId) {
+      state.currentId = qId;
+      saveState();
+      renderAll();
+      if (state.displayMode === "list") {
+        const el = document.getElementById("card-" + qId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function navigateStep(delta) {
+      const filtered = ensureCurrentInFiltered();
+      if (!filtered || filtered.length === 0) return;
+      const idx = filtered.findIndex(q => q.id === state.currentId);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < filtered.length) {
+        state.currentId = filtered[nextIdx].id;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function isAnswered(q) {
+      const val = state.answers[q.id];
+      if (!val) return false;
+      return String(val).trim().length > 0;
+    }
+
+    function updateStats() {
+      const filtered = getFilteredQuestions();
+      const answeredFiltered = filtered.filter(q => isAnswered(q)).length;
+      const doubtAll = Object.keys(state.doubts).filter(k => state.doubts[k]).length;
+
+      const pgQuestions = QUESTIONS.filter(q => q.type === "PG");
+      let correctPg = 0;
+      pgQuestions.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          correctPg += 1;
+        }
+      });
+      const gradePg = ((correctPg / pgQuestions.length) * 100).toFixed(1);
+
+      document.getElementById("statAnswered").textContent = answeredFiltered;
+      document.getElementById("statTotalFiltered").textContent = filtered.length;
+      document.getElementById("statDoubt").textContent = doubtAll;
+      document.getElementById("statPgScore").textContent = correctPg;
+      document.getElementById("statPgGrade").textContent = gradePg;
+    }
+
+    function updateNavGrids() {
+      const filteredSet = new Set(getFilteredQuestions().map(q => q.id));
+
+      const renderButton = (q) => {
+        const answered = isAnswered(q);
+        const doubt = !!state.doubts[q.id];
+        const active = state.currentId === q.id;
+        const inFilter = filteredSet.has(q.id);
+
+        let cls = "h-9 rounded-lg text-xs font-bold transition flex items-center justify-center relative select-none ";
+        if (doubt) {
+          cls += "bg-amber-400 text-slate-950 hover:bg-amber-500 ";
+        } else if (answered) {
+          cls += "bg-nu-600 text-white hover:bg-nu-700 ";
+        } else {
+          cls += "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 ";
+        }
+
+        if (active) {
+          cls += "ring-2 ring-offset-1 ring-slate-900 ";
+        }
+        if (!inFilter) {
+          cls += "opacity-35 ";
+        }
+
+        const label = q.type === "PG" ? q.number : `E${q.number}`;
+        return `<button type="button" onclick="goToQuestion('${q.id}')" class="${cls}" title="${q.type === 'PG' ? 'Pilihan Ganda' : 'Essay'} No. ${q.number} — ${MATERI_META[q.materi].name}">${label}</button>`;
+      };
+
+      const pgList = QUESTIONS.filter(q => q.type === "PG");
+      const essayList = QUESTIONS.filter(q => q.type === "ESSAY");
+
+      document.getElementById("pgNavGrid").innerHTML = pgList.map(renderButton).join("");
+      document.getElementById("essayNavGrid").innerHTML = essayList.map(renderButton).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuestionCard(q, indexInFiltered, totalFiltered) {
+      const mMeta = MATERI_META[q.materi];
+      const isDoubt = !!state.doubts[q.id];
+      const userAns = state.answers[q.id] || "";
+      const isActive = state.currentId === q.id;
+      const showSolution = state.teacherMode && (state.showAllSolutions || !!state.revealedIds[q.id] || state.displayMode === "single");
+
+      let optionsHtml = "";
+      if (q.type === "PG") {
+        const keys = ["A", "B", "C", "D"];
+        optionsHtml = `<div class="mt-4 space-y-2.5">`;
+        keys.forEach(k => {
+          const optText = q.options[k];
+          const selected = userAns === k;
+          const isCorrectKey = q.answer === k;
+
+          let cardCls = "w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ";
+          let badgeCls = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 border ";
+
+          if (state.teacherMode && showSolution) {
+            if (isCorrectKey) {
+              cardCls += "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500 ";
+              badgeCls += "bg-emerald-600 text-white border-emerald-600 ";
+            } else if (selected && !isCorrectKey) {
+              cardCls += "bg-rose-50 border-rose-400 text-rose-950 ";
+              badgeCls += "bg-rose-600 text-white border-rose-600 ";
+            } else {
+              cardCls += "bg-white border-slate-200 text-slate-700 ";
+              badgeCls += "bg-slate-100 text-slate-600 border-slate-300 ";
+            }
+          } else {
+            if (selected) {
+              cardCls += "bg-nu-50 border-nu-600 text-slate-900 ring-1 ring-nu-600 ";
+              badgeCls += "bg-nu-700 text-white border-nu-700 ";
+            } else {
+              cardCls += "bg-white border-slate-200 hover:border-nu-400 hover:bg-slate-50/80 text-slate-800 ";
+              badgeCls += "bg-slate-100 text-slate-700 border-slate-300 ";
+            }
+          }
+
+          optionsHtml += `
+            <button type="button" onclick="selectPgOption('${q.id}', '${k}')" class="${cardCls}">
+              <span class="${badgeCls}">${k}</span>
+              <span class="flex-1 text-sm sm:text-base leading-relaxed pt-0.5">${escapeHtml(optText)}</span>
+              ${state.teacherMode && showSolution && isCorrectKey ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0">Kunci</span>' : ''}
+            </button>
+          `;
+        });
+        optionsHtml += `</div>`;
+      } else {
+        optionsHtml = `
+          <div class="mt-4">
+            <label for="essayInput-${q.id}" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Jawaban Uraian / Essay:</label>
+            <textarea
+              id="essayInput-${q.id}"
+              rows="4"
+              oninput="updateEssayAnswer('${q.id}', this.value)"
+              placeholder="Tuliskan jawaban lengkap dan jelas di sini..."
+              class="w-full rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-600/20 p-3.5 text-sm sm:text-base text-slate-800 bg-slate-50/50 focus:bg-white transition leading-relaxed"
+            >${escapeHtml(userAns)}</textarea>
+          </div>
+        `;
+      }
+
+      let teacherPanelHtml = "";
+      if (state.teacherMode) {
+        if (!showSolution) {
+          teacherPanelHtml = `
+            <div class="mt-4 pt-3 border-t border-dashed border-amber-300 flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-amber-800">Kunci & pembahasan disembunyikan pada soal ini.</span>
+              <button type="button" onclick="toggleSingleSolution('${q.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
+                Buka Pembahasan
+              </button>
+            </div>
+          `;
+        } else {
+          let keyBlock = "";
+          if (q.type === "PG") {
+            const studentCorrect = userAns === q.answer;
+            const statusBadge = userAns
+              ? (studentCorrect
+                  ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Jawaban Siswa Tepat (${userAns})</span>`
+                  : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">Jawaban Siswa: ${userAns} (Kurang Tepat)</span>`)
+              : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Belum dijawab siswa</span>`;
+
+            keyBlock = `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="text-sm font-extrabold text-emerald-900">
+                  Kunci Jawaban: <span class="px-2 py-0.5 rounded bg-emerald-600 text-white ml-1">${q.answer}. ${escapeHtml(q.options[q.answer])}</span>
+                </div>
+                ${statusBadge}
+              </div>
+            `;
+          } else {
+            const rubricItems = (q.rubric || []).map(item => `<li class="leading-relaxed">${escapeHtml(item)}</li>`).join("");
+            keyBlock = `
+              <div class="mb-2.5">
+                <div class="text-sm font-extrabold text-emerald-900 mb-1">Poin Kunci & Rubrik Penilaian Essay:</div>
+                <ul class="list-disc pl-5 space-y-1 text-sm text-slate-800">${rubricItems}</ul>
+              </div>
+            `;
+          }
+
+          teacherPanelHtml = `
+            <div class="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-amber-50/70 border border-emerald-200 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-nu-900">
+                  <span>🎓</span>
+                  <span>Pembahasan Guru</span>
+                </span>
+                ${state.displayMode === "list" && !state.showAllSolutions ? `<button type="button" onclick="toggleSingleSolution('${q.id}')" class="text-xs font-semibold text-slate-600 hover:text-slate-900 underline">Sembunyikan</button>` : ''}
+              </div>
+              ${keyBlock}
+              <div class="pt-2 border-t border-emerald-200/80 text-sm text-slate-700 leading-relaxed">
+                <span class="font-bold text-slate-900">Uraian & Kaidah:</span> ${escapeHtml(q.explanation)}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const typeLabel = q.type === "PG" ? `Pilihan Ganda • No. ${q.number}` : `Essay / Uraian • No. ${q.number}`;
+
+      return `
+        <article id="card-${q.id}" class="bg-white rounded-2xl border ${isActive && state.displayMode === 'list' ? 'border-nu-600 ring-2 ring-nu-600/15' : 'border-slate-200'} p-5 sm:p-6 shadow-2xs transition">
+          <!-- Meta Atas -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">${typeLabel}</span>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-semibold ${mMeta.badgeClass}">
+                ${escapeHtml(mMeta.name)}
+              </span>
+            </div>
+
+            <button type="button" onclick="toggleDoubt('${q.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${isDoubt ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-white text-slate-600 border-slate-300 hover:bg-amber-50 hover:text-amber-900'}">
+              <span>${isDoubt ? '★' : '☆'}</span>
+              <span>${isDoubt ? 'Ditandai Ragu-ragu' : 'Tandai Ragu-ragu'}</span>
+            </button>
+          </div>
+
+          <!-- Indikator Kisi-Kisi -->
+          <div class="mt-2.5 text-[11px] sm:text-xs text-slate-500">
+            <span class="font-semibold text-slate-600">Indikator:</span> ${escapeHtml(mMeta.indicator)}
+          </div>
+
+          <!-- Teks Soal -->
+          <div class="mt-4 text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line">
+            ${escapeHtml(q.question)}
+          </div>
+
+          ${q.arabic ? `
+            <div class="mt-3 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/90 text-center">
+              <div class="arabic-text text-slate-900">${q.arabic}</div>
+            </div>
+          ` : ''}
+
+          <!-- Pilihan / Input Jawaban -->
+          ${optionsHtml}
+
+          <!-- Panel Pembahasan Guru -->
+          ${teacherPanelHtml}
+
+          ${state.displayMode === "single" ? `
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>Menampilkan soal ke-${indexInFiltered + 1} dari ${totalFiltered} sesuai filter aktif</span>
+              <span>${q.id}</span>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const singleNavBar = document.getElementById("singleNavBar");
+      const filtered = ensureCurrentInFiltered();
+
+      if (!filtered || filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-base font-bold text-slate-800">Tidak ada soal pada kombinasi filter ini.</p>
+            <p class="text-sm text-slate-500 mt-1">Ubah pilihan Lingkup Materi atau Jenis Soal untuk melihat kembali daftar soal.</p>
+          </div>
+        `;
+        singleNavBar.classList.add("hidden");
+        return;
+      }
+
+      if (state.displayMode === "single") {
+        const idx = filtered.findIndex(q => q.id === state.currentId);
+        const currentQ = filtered[idx >= 0 ? idx : 0];
+        container.innerHTML = renderQuestionCard(currentQ, idx, filtered.length);
+        singleNavBar.classList.remove("hidden");
+
+        const btnPrev = document.getElementById("btnPrev");
+        const btnNext = document.getElementById("btnNext");
+        btnPrev.disabled = idx <= 0;
+        btnNext.disabled = idx >= filtered.length - 1;
+
+        document.getElementById("positionIndicator").textContent = `Soal ${idx + 1} dari ${filtered.length}`;
+        document.getElementById("positionSubIndicator").textContent = `${currentQ.type === "PG" ? "Pilihan Ganda" : "Essay"} Nomor ${currentQ.number}`;
+      } else {
+        container.innerHTML = filtered.map((q, i) => renderQuestionCard(q, i, filtered.length)).join("");
+        singleNavBar.classList.add("hidden");
+      }
+    }
+
+    function renderAll() {
+      document.getElementById("filterMateri").value = state.filterMateri;
+      document.getElementById("filterJenis").value = state.filterJenis;
+      updateTeacherToolbarUI();
+      renderQuestions();
+      updateNavGrids();
+      updateStats();
+    }
+
+    // Dukungan pintasan keyboard panah kiri/kanan saat mode satu soal
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+      if (state.displayMode === "single") {
+        if (e.key === "ArrowLeft") navigateStep(-1);
+        else if (e.key === "ArrowRight") navigateStep(1);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      setDisplayMode(state.displayMode);
+      renderAll();
+    });
+  </script>
+</body>
+</html>
